@@ -6,9 +6,9 @@ try {
     go vet ./...
     if ($LASTEXITCODE) { throw 'Vet failed' }
     New-Item -ItemType Directory -Force dist | Out-Null
-    go build -buildmode=c-shared -o dist/PdfReade.dll ./cmd/dll
+    go build -buildmode=c-shared -o dist/pdfReader.dll ./cmd/dll
     if ($LASTEXITCODE) { throw 'DLL build failed' }
-    go build -o dist/pdfreade.exe ./cmd/pdfreade
+    go build -o dist/pdfReader.exe ./cmd/pdfreader
     if ($LASTEXITCODE) { throw 'CLI build failed' }
 } finally {
     Pop-Location

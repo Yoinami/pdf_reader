@@ -1,4 +1,4 @@
-# PdfReade
+# pdfReader
 
 Extract PDF text objects and horizontal or vertical vector strokes into rows. The Go package, Windows DLL and command-line tool share one extractor. PDFium runs locally through the embedded WebAssembly backend of go-pdfium.
 
@@ -6,9 +6,9 @@ Extract PDF text objects and horizontal or vertical vector strokes into rows. Th
 
 From the project root, run these commands in PowerShell. The included two-page sample produces two text rows and six lines.
 
-    .\dist\pdfreade.exe .\testdata\sample.pdf
-    .\dist\pdfreade.exe -format csv -out rows.csv .\testdata\sample.pdf
-    .\dist\pdfreade.exe -format json .\testdata\sample.pdf
+    .\dist\pdfReader.exe .\testdata\sample.pdf
+    .\dist\pdfReader.exe -format csv -out rows.csv .\testdata\sample.pdf
+    .\dist\pdfReader.exe -format json .\testdata\sample.pdf
 
 Place options before the PDF path. Output defaults to stdout. The -out option creates a new file and refuses to overwrite an existing file. Errors go to stderr with a nonzero exit code. JSON output is an array. CSV uses UTF-8 and includes a header. For Japanese text in Excel, save with -format csv -out rows.csv. Files saved this way include a UTF-8 BOM. Standard output and the Go WriteCSV function omit the BOM. Use a terminal font with Japanese glyphs. For untrusted PDFs, import the text column as plain text in spreadsheets to prevent formula evaluation.
 
@@ -59,7 +59,7 @@ Use pdfreader.Extract(data) for a []byte input. Both entry points return ([]pdfr
 
 ## DLL integration
 
-Load dist/PdfReade.dll into a 64-bit Windows process. The generated dist/PdfReade.h declares the C ABI. No standalone PDFium installation is required.
+Load dist/pdfReader.dll into a 64-bit Windows process. The generated dist/pdfReader.h declares the C ABI. No standalone PDFium installation is required.
 
     char *PdfRead(char *path);
     void PdfFree(char *result);
@@ -71,7 +71,7 @@ Example Python caller using only the standard library:
     import ctypes as c
     import json
 
-    dll = c.CDLL("./dist/PdfReade.dll")
+    dll = c.CDLL("./dist/pdfReader.dll")
     dll.PdfRead.argtypes = [c.c_char_p]
     dll.PdfRead.restype = c.c_void_p
     dll.PdfFree.argtypes = [c.c_void_p]

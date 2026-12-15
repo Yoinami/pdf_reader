@@ -13,7 +13,7 @@ func main() {
 	out := flag.String("out", "", "new output file (default stdout)")
 	flag.Parse()
 	if flag.NArg() != 1 {
-		fmt.Fprintln(os.Stderr, "usage: pdfreade [-format table|csv|json] [-out file] input.pdf")
+		fmt.Fprintln(os.Stderr, "usage: pdfReader [-format table|csv|json] [-out file] input.pdf")
 		os.Exit(2)
 	}
 	if err := run(flag.Arg(0), *format, *out); err != nil {
